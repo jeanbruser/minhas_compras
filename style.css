@@ -1,0 +1,313 @@
+/* ===== 1. RESET E LAYOUT BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+    font-family: 'Segoe UI', Roboto, sans-serif; 
+    background: #f4f6f8; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding-top: 50px; 
+    color: #334155; 
+}
+
+.wrapper { max-width: 450px; width: 100%; padding: 0 20px; margin: 0 auto; }
+
+h1 { 
+    text-align: center; 
+    margin-bottom: 30px; 
+    font-size: 2.2rem; 
+    font-weight: 800; 
+    text-transform: uppercase; 
+    color: #475569; 
+    text-shadow: 1px 1px 0px #fff, 3px 3px 0px rgba(0, 0, 0, 0.03);
+    position: relative; 
+}
+
+h1::after { 
+    content: ''; 
+    display: block; 
+    width: 45px; 
+    height: 5px; 
+    background: #3b82f6; 
+    margin: 10px auto 0; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+/* PAINEL DE TOTAL */
+.total-panel { 
+    width: 100%; 
+    background: #1e293b; 
+    color: #f8fafc; 
+    padding: 15px; 
+    border-radius: 12px; 
+    margin-bottom: 20px; 
+    text-align: center; 
+    font-size: 1.5rem; 
+    font-weight: 800; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+}
+#valor-total { color: #22c55e; }
+
+button { 
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+    cursor: pointer; 
+    border: none; 
+    border-radius: 12px; 
+    font-weight: 600; 
+}
+
+button:active { transform: scale(0.95); }
+
+/* GRID DE INPUTS */
+.input-container { 
+    display: grid; 
+    grid-template-columns: repeat(12, 1fr); 
+    gap: 10px; 
+    margin-bottom: 20px; 
+    height: 3rem; 
+}
+
+input[type="text"] { 
+    grid-column: span 5; 
+    padding: 0 12px; 
+    border: 2px solid #e2e8f0; 
+    border-radius: 12px; 
+    font-size: 1rem; 
+    outline: none; 
+}
+
+input[type="number"] { 
+    grid-column: span 3; 
+    padding: 0 12px; 
+    border: 2px solid #e2e8f0; 
+    border-radius: 12px; 
+    font-size: 1rem; 
+    outline: none; 
+    text-align: left;
+    -moz-appearance: textfield; 
+}
+
+input[type="number"]::-webkit-inner-spin-button, 
+input[type="number"]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+
+#btn-add { 
+    grid-column: span 4; 
+    background: #3b82f6; 
+    color: white; 
+    font-size: 1.1rem; 
+    font-weight: 700; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+}
+
+#btn-add:hover { background: #2563eb; }
+
+/* CONTROLES E FILTROS */
+.controls { 
+    display: grid; 
+    grid-template-columns: repeat(12, 1fr); 
+    gap: 10px; 
+    margin-bottom: 12px; 
+}
+
+.filter-btn, .action-btn { 
+    height: 3rem;
+    font-size: 0.95rem; 
+    border: 1px solid #e2e8f0; 
+    background: white; 
+    color: #64748b; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    pointer-events: none;
+}
+
+.filter-btn { grid-column: span 4; padding: 0; }
+.action-btn { grid-column: span 6 !important; }
+
+.filter-btn.active { 
+    background: #3b82f6 !important; 
+    color: white !important; 
+    border-color: #3b82f6 !important; 
+}
+
+.count-pill { 
+    background: rgba(0, 0, 0, 0.08); 
+    padding: 2px 7px; 
+    border-radius: 20px; 
+    font-size: 0.9rem; 
+    margin: 0 !important;
+}
+
+.uncheck-btn { background: #e0f2fe; color: #1d4ed8; border: 1px solid #c7d2fe; }
+.danger-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+
+/* LISTA */
+li { 
+    min-height: 4.5rem; 
+    background: white; 
+    padding: 12px; 
+    margin-bottom: 12px; 
+    border-radius: 12px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between;
+    border: 1px solid #f1f5f9; 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+li.done { background-color: lightgreen; border-color: #90ee90; }
+
+li input[type="checkbox"] { margin-right: 12px; width: 20px; height: 20px; cursor: pointer; accent-color: #22c55e; flex-shrink: 0; }
+
+li span.txt-item { flex: 1; margin: 0 10px; word-break: break-word; font-size: 1rem; font-weight: 500; min-width: 0; }
+li span.txt-item { 
+    flex: 1; 
+    margin: 0 10px; 
+    word-break: break-word; /* Mantém a quebra de segurança */
+    font-size: 1rem; 
+    font-weight: 500; 
+    min-width: 0;
+
+    /* REGRAS DE HIFENIZAÇÃO */
+    hyphens: auto; 
+    -webkit-hyphens: auto; /* Para Safari/iOS */
+    -ms-hyphens: auto;      /* Para versões antigas do IE */
+    overflow-wrap: break-word;
+}
+
+li input[type="checkbox"]:checked + span.txt-item { text-decoration: line-through; color: #64748b; }
+
+/* GRUPO DA DIREITA (Contador e Preços) */
+.right-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.qty-controls { 
+    display: flex; 
+    align-items: center; 
+    gap: 5px; 
+    background: #f1f5f9;
+    padding: 4px 6px;
+    border-radius: 8px;
+}
+
+.qty-btn { width: 22px; height: 22px; border-radius: 5px; color: white; font-weight: bold; font-size: 1rem; border: none; }
+.btn-minus { background: #ef4444; }
+.btn-plus { background: #22c55e; }
+.qty-badge { font-weight: 800; min-width: 14px; text-align: center; font-size: 0.9rem; }
+
+.values-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 75px; 
+}
+
+.item-val { color: #3b82f6; font-weight: 800; font-size: 0.95rem; white-space: nowrap; flex-shrink: 0; }
+.unit-price-label { font-size: 0.7rem; color: #64748b; font-weight: 600; }
+
+/* EDIÇÃO DUPLA FUNCIONAL */
+.edit-container { display: flex; flex: 1; gap: 8px; margin: 0 5px; min-width: 0; }
+.edit-container input { 
+    height: 2.2rem; 
+    border: 2px solid #3b82f6; 
+    border-radius: 8px; 
+    outline: none; 
+    padding: 0 8px; 
+    font-size: 0.95rem; 
+}
+.edit-input-txt { flex: 2; min-width: 0; }
+.edit-input-val { flex: 1; min-width: 0; }
+
+/* AÇÕES LI */
+.li-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.li-actions button { 
+    background: #f8fafc; 
+    font-size: 1.2rem; 
+    padding: 6px; 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+    will-change: transform;
+}
+.li-actions button:hover { transform: scale(1.15); background: #f1f5f9; }
+
+/* MOBILE - PRIORIDADE TOTAL AO TEXTO */
+@media (max-width: 480px) {
+    .input-container { height: 3.8rem; }
+    input[type="text"], input[type="number"], #btn-add, .filter-btn, .action-btn { height: 3.8rem; }
+    .filter-btn .btn-content { flex-direction: column; gap: 2px; }
+    
+    li { padding: 8px 6px; gap: 2px; } 
+    li input[type="checkbox"] { margin-right: 4px; width: 18px; height: 18px; } 
+    li span.txt-item { font-size: 1rem; margin: 0 4px; } 
+    
+    .right-group { gap: 2px; } 
+    .qty-controls { padding: 2px 4px; gap: 2px; } 
+    .qty-btn { width: 22px; height: 22px; font-size: 0.9rem; }
+    .qty-badge { font-size: 0.9rem; min-width: 12px; padding: 0 2px;}
+
+    .values-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Alinha os dois números pela extremidade direita */
+        min-width: 75px; 
+        justify-content: center; /* Centraliza a coluna verticalmente no li */
+    }
+
+    .item-val { 
+        color: #3b82f6; 
+        font-weight: 800; 
+        font-size: 1rem; 
+        white-space: nowrap;
+        line-height: 1; /* Melhora o encaixe com o preço de baixo */
+    }
+
+    .unit-price-label { 
+        font-size: 0.85rem; 
+        color: #64748b; 
+        font-weight: 600;
+        margin-top: 2px; /* Pequeno respiro entre os dois preços */
+    }
+
+    
+    .li-actions { gap: 1px; }
+    .li-actions button { font-size: 1.1rem; padding: 4px; }
+
+    .edit-container input { height: 2.5rem !important; }
+}
+
+/* ANIMAÇÕES */
+@keyframes slideIn { from { opacity: 0; transform: translateY(15px) scale(0.95); } to { opacity: 1; transform: translateY(0); } }
+.item-in { animation: slideIn 0.3s ease-out forwards; }
+.item-out { opacity: 0 !important; transform: scale(0.9) translateY(-15px) !important; transition: 0.3s; pointer-events: none; }
+
+/* FILTROS CSS */
+ul.filter-concluidas li:not(.done), ul.filter-pendentes li.done { display: none; }
+
+/* REMOVE O RISCO APENAS NA ABA MEU CARRINHO */
+ul.filter-concluidas li input[type="checkbox"]:checked + span.txt-item {
+    text-decoration: none !important;
+    color: #334155 !important;
+}
+
+ul.filter-concluidas li .item-val {
+    text-decoration: none !important;
+}

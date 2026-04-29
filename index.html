@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Compras 🛒</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Minhas Compras 🛒</h1>
+
+        <div class="total-panel">
+            Total: <span id="valor-total">R$ 0,00</span>
+        </div>
+
+        <div class="input-container">
+            <input type="text" placeholder="Item..." id="input">
+            <input type="number" placeholder="R$" id="input-preco" step="0.01">
+            <button id="btn-add">Adicionar</button>
+        </div>
+
+        <div class="controls">
+            <button class="filter-btn active" onclick="filtrar('todas', this)">
+                <span class="btn-content">Todas <span class="count-pill" id="total-count">0</span></span>
+            </button>
+            <button class="filter-btn" onclick="filtrar('pendentes', this)">
+                <span class="btn-content">A Pegar <span class="count-pill" id="pendentes-count">0</span></span>
+            </button>
+            <button class="filter-btn" onclick="filtrar('concluidas', this)">
+                <span class="btn-content">No Carrinho <span class="count-pill" id="concluidas-count">0</span></span>
+            </button>
+        </div>
+
+        <div class="controls">
+            <button class="action-btn uncheck-btn" onclick="desmarcarTodas()">Desmarcar Todas</button>
+            <button class="action-btn danger-btn" onclick="limparTodas()">Apagar Tudo</button>
+        </div>
+
+        <ul id="msg"></ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
